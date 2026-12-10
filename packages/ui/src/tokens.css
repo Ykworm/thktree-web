@@ -1,0 +1,110 @@
+/* Warm Paper tokens — 由 1.x docs/_shared/design-tokens.yaml 机械翻译（light 表）。
+ * 真源纪律：改色改 1.x app_colors.dart 后重新同步，不在此手改色值。
+ * dark（slate）表暂未引入——demo 只做 light。 */
+
+:root {
+  /* primitive */
+  --color-champagne-gold: #c4a77d;
+  --color-warm-gray: #8e8b82;
+  --color-dusty-rose: #a89090;
+  --color-sage-gray: #8b9080;
+  --color-slate-blue: #6b7b8e;
+
+  /* semantic */
+  --color-page-bg: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2efea;
+  --color-text-primary: #1f2933;
+  --color-text-secondary: #4a5568;
+  --color-text-tertiary: #8492a6;
+  --color-text-quaternary: #b8c2cc;
+  --color-border: #e8e4dc;
+  --color-border-strong: #d9d3c8;
+  --color-elevation-shadow: rgba(31, 41, 51, 0.1);
+  --color-accent: #4a7ab5;
+  --color-accent-light: #edf2f8;
+  --color-accent-deep: #3d6a9e;
+
+  /* 五色（分类/节点圆，非第二 accent） */
+  --color-palette-blue: #4a7ab5;
+  --color-palette-sage: #5a9e7f;
+  --color-palette-clay: #c47856;
+  --color-palette-gold: #c9a24e;
+  --color-palette-plum: #8b6aae;
+
+  /* decor（design-tokens.yaml decor 表）：菜单动作色 */
+  --color-wave-teal: #5ac8fa;
+  --color-wave-orange: #ff9500;
+
+  /* Matte Gold：全局引导/空态/确认按钮的高级强调 */
+  --color-matte-gold: #d4a373;
+  --color-matte-gold-dark: #5c544d;
+  --color-matte-gold-bg: #f9f7f1;
+  --color-matte-gold-border: #f2eadc;
+  --color-matte-gold-light: #fffdf5;
+
+  /* 玻璃 */
+  --color-glass-fill: rgba(255, 255, 255, 0.55);
+  --color-glass-fill-opaque: #f3efe8;
+
+  /* 语义别名 */
+  --color-user-bubble-bg: var(--color-accent-light);
+  --color-assistant-bubble-bg: var(--color-surface);
+  --color-assistant-bubble-border: var(--color-border);
+  --color-markdown-code-bg: var(--color-page-bg);
+  --color-success: #5a9e7f;
+  --color-destructive: #dc2626;
+  --color-scrim: rgba(0, 0, 0, 0.5);
+
+  /* dimension */
+  --screen-padding: 16px;
+  --card-radius: 12px;
+  --button-radius: 10px;
+  --bubble-radius: 12px;
+  --model-pill-radius: 6px;
+  --sheet-top-radius: 14px;
+  --touch-target: 44px;
+  --tree-indent: 28px;
+  --tree-row-height: 56px;
+  --divider: 0.5px;
+
+  /* time */
+  --dur-modal: 250ms;
+  --dur-scrim: 120ms;
+  --dur-list-scroll: 300ms;
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+
+  /* demo 舞台背景（手机壳外的桌面底色，非 1.x token） */
+  --stage-bg: #e7e3dc;
+}
+
+/* dark（slate）表 —— 由 design-tokens.yaml dark 列翻译；
+ * yaml 无 dark 的少数项（matteGold*/glass/stage）为 demo 侧手工补偿，已注明。 */
+[data-theme='dark'] {
+  --color-page-bg: #020617;
+  --color-surface: #0f172a;
+  --color-surface-muted: #1e293b;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-text-quaternary: #475569;
+  --color-border: #334155;
+  --color-border-strong: #475569;
+  --color-accent-light: #1e3a5f;
+  --color-glass-fill: rgba(15, 23, 42, 0.7);
+  /* 手工补偿：yaml 无 dark matteGold 表 */
+  --color-matte-gold-dark: #e8c49a;
+  --color-matte-gold-bg: rgba(212, 163, 115, 0.14);
+  --color-matte-gold-border: rgba(212, 163, 115, 0.35);
+  --color-matte-gold-light: rgba(212, 163, 115, 0.16);
+  --stage-bg: #010309;
+}
+
+/* Lab（design-tokens.yaml decor：冷银灰实验场 + 三实验强调色） */
+:root {
+  --color-lab-cool-bg: #f2f4f7;
+  --color-lab-accent-blue: #3b82f6;
+  --color-lab-accent-orange: #f97316;
+  --color-lab-accent-purple: #a855f7;
+}

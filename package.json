@@ -1,0 +1,13 @@
+{
+  "name": "thktree-web",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "pnpm --filter @thktree/web dev",
+    "build": "pnpm --filter @thktree/web build",
+    "typecheck": "pnpm --filter @thktree/web typecheck"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

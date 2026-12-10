@@ -1,0 +1,9 @@
+{
+  "name": "@thktree/ui",
+  "private": true,
+  "version": "0.0.1",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./layers.css": "./src/layers.css"
+  }
+}
