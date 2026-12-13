@@ -89,7 +89,8 @@ export class TreeStore {
     this.timers.clear();
     this.engine.interrupt();
     this._tree = theme;
-    this.state = this.buildState();
+    // buildState 落主题列表（启动用）；打开主题要直接进详情页
+    this.state = { ...this.buildState(), screen: 'themeDetail' };
     this.listeners.forEach((fn) => fn());
   }
 

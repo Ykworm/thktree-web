@@ -144,6 +144,31 @@ export default function MessageBubble({ branchId, msg, isLastAssistant, onOpenBr
         </button>
       )}
 
+      {/* 剧本方向胶囊：AI 建议的下一步，点即开分支（不进创建方式表单） */}
+      {msg.status === 'done' &&
+        msg.branches
+          ?.filter((o) => o.trigger === 'message')
+          .map((o) => (
+            <button
+              key={o.id}
+              className="branch-chip"
+              onClick={() => store.branchFrom(msg.id, o.id)}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden>
+                <circle cx="6" cy="6" r="2.6" fill="currentColor" />
+                <circle cx="18" cy="6" r="2.6" fill="currentColor" />
+                <circle cx="12" cy="18" r="2.6" fill="currentColor" />
+                <path
+                  d="M6 8.6v2.4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8.6M12 13v2.4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+              </svg>
+              {o.label}
+            </button>
+          ))}
+
       {/* 底排动作（1.x 助手消息 footer：复制/朗读/分享/重试 + 右侧 Note/Pin）；
           分支按钮为 demo 统一分支入口（1.x 在长按菜单） */}
       {msg.status === 'done' && (

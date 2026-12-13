@@ -80,7 +80,7 @@
 }
 
 /* dark（slate）表 —— 由 design-tokens.yaml dark 列翻译；
- * yaml 无 dark 的少数项（matteGold*/glass/stage）为 demo 侧手工补偿，已注明。 */
+ * yaml 无 dark 的少数项（matteGold、glass、stage）为 demo 侧手工补偿，已注明。 */
 [data-theme='dark'] {
   --color-page-bg: #020617;
   --color-surface: #0f172a;
