@@ -28,21 +28,15 @@
     <link rel="canonical" href="https://thktree.demo.yktea.fun/" />
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- 非阻塞加载：字体源不可达时页面照常渲染（回退系统中文字体），不会白屏等待 -->
+    <!-- 标题字体是自托管子集（@font-face 见 styles.css 顶部）：改了任意 h1 / h2 文案后重跑
+         node scripts/site-font-subset.mjs，否则新用到的字会回退成系统中文字体 -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
+      rel="preload"
+      href="assets/fonts/noto-serif-sc-700.subset.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
     <link rel="stylesheet" href="styles.css" />
     <script>
       /* 有 JS 才启用入场动效的隐藏态，避免脚本缺失时内容不可见 */
@@ -56,7 +50,7 @@
     <header class="site-header" id="site-header">
       <div class="container nav">
         <a class="brand" href="#top" aria-label="ThkTree 首页" data-i18n-aria="nav.home">
-          <img class="brand-logo" src="assets/img/app-icon.png" alt="" width="30" height="30" />
+          <img class="brand-logo" src="assets/img/app-icon-120.png" alt="" width="30" height="30" />
           ThkTree
         </a>
 
@@ -733,14 +727,20 @@
             <circle cx="150" cy="88" r="6" fill="#c9a24e" opacity="0.5" />
             <circle cx="20" cy="150" r="6" fill="#8b6aae" opacity="0.5" />
           </svg>
+          <!-- 首屏外，按需加载；整尺寸图标只在需要 88px 的这里用，页头 / 页脚的 logo 用 120px 小图 -->
           <img
             class="cta-appicon"
-            src="assets/img/app-icon.png"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3C/svg%3E"
+            data-src="assets/img/app-icon.png"
             alt="ThkTree App 图标"
             data-i18n-alt="cta.icon"
             width="88"
             height="88"
+            decoding="async"
           />
+          <noscript>
+            <img class="cta-appicon" src="assets/img/app-icon.png" alt="ThkTree App 图标" width="88" height="88" />
+          </noscript>
           <h2 data-i18n="cta.h2">准备好把对话长成树了吗？</h2>
           <p data-i18n="cta.p">
             打开本地 Web demo，14 个交互剧本等你亲手跑一遍——分支、汇合、碎片，一次看全。
@@ -764,7 +764,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <a class="brand" href="#top">
-          <img class="brand-logo" src="assets/img/app-icon.png" alt="" width="24" height="24" />
+          <img class="brand-logo" src="assets/img/app-icon-120.png" alt="" width="24" height="24" />
           ThkTree
         </a>
         <div class="footer-links">

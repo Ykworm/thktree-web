@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "pnpm --filter @thktree/web dev",
     "build": "pnpm --filter @thktree/web build",
-    "typecheck": "pnpm --filter @thktree/web typecheck"
+    "typecheck": "pnpm --filter @thktree/web typecheck",
+    "site:font": "node scripts/site-font-subset.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": ["esbuild"]

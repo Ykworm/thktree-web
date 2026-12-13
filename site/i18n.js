@@ -1,6 +1,7 @@
 /* ThkTree 官网 i18n：按浏览器语言自动选择中 / 英，可手动切换并记忆。
  * 用法：<span data-i18n="key">文本</span>，另支持
  * data-i18n-html（含 HTML）、data-i18n-alt（alt）、data-i18n-aria（aria-label）。
+ * 注意：标题字体是只含现有 h1 / h2 用字的子集，改了标题类文案后重跑 scripts/site-font-subset.mjs。
  */
 (function () {
   "use strict";

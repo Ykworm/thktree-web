@@ -4,6 +4,16 @@
    v2 美化：纸感噪点 / 树形装饰 / 金蓝渐变 / 浮层微动效
    ============================================================ */
 
+/* 标题衬线字体：Noto Serif SC 的自托管子集，只含站内 h1 / h2 用到的字符（许可见 assets/fonts/OFL.txt）。
+   由 scripts/site-font-subset.mjs 生成；改了标题文案记得重跑，缺的字会回退到下面的系统中文字体。 */
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/noto-serif-sc-700.subset.woff2") format("woff2");
+}
+
 :root {
   /* 页面与材质 */
   --paper: #faf9f6;
