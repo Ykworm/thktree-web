@@ -188,13 +188,12 @@
             </div>
             <div class="phone phone-hero">
               <video
-                src="assets/video/hero.mp4"
+                data-hero-src="assets/video/hero.mp4"
                 poster="assets/video/hero.jpg"
-                autoplay
                 muted
                 loop
                 playsinline
-                preload="auto"
+                preload="none"
                 aria-label="ThkTree 启动与主题导航演示"
                 data-i18n-aria="hero.video"
               ></video>
@@ -236,11 +235,15 @@
           <div class="feature-columns">
             <article class="feature-card reveal">
               <img
-                src="assets/img/detail-creation.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='660'%3E%3C/svg%3E"
+                data-src="assets/img/detail-creation.png"
                 alt="气泡分支的三种创建方式表单：总结后创建、使用原始上下文创建、空白分支"
+                width="780"
+                height="660"
+                decoding="async"
                 data-i18n-alt="feat.1.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/detail-creation.png" alt="气泡分支的三种创建方式表单：总结后创建、使用原始上下文创建、空白分支" width="780" height="660" decoding="async" /></noscript>
               <div class="feature-body">
                 <span class="feature-tag" style="--tag-c: var(--c-blue)">BRANCH</span>
                 <h3 data-i18n="feat.1.h3">气泡分支 · 三种创建方式</h3>
@@ -252,11 +255,15 @@
 
             <article class="feature-card reveal">
               <img
-                src="assets/img/detail-selection.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='764' height='300'%3E%3C/svg%3E"
+                data-src="assets/img/detail-selection.png"
                 alt="划选文字后浮出的分支与存入按钮"
+                width="764"
+                height="300"
+                decoding="async"
                 data-i18n-alt="feat.2.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/detail-selection.png" alt="划选文字后浮出的分支与存入按钮" width="764" height="300" decoding="async" /></noscript>
               <div class="feature-body">
                 <span class="feature-tag" style="--tag-c: var(--c-sage)">SELECTION</span>
                 <h3 data-i18n="feat.2.h3">选区分支 · 划选就地深挖</h3>
@@ -268,11 +275,15 @@
 
             <article class="feature-card reveal">
               <img
-                src="assets/img/detail-branch.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='716' height='480'%3E%3C/svg%3E"
+                data-src="assets/img/detail-branch.png"
                 alt="聊天气泡下方的研究分支胶囊与动作行"
+                width="716"
+                height="480"
+                decoding="async"
                 data-i18n-alt="feat.3.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/detail-branch.png" alt="聊天气泡下方的研究分支胶囊与动作行" width="716" height="480" decoding="async" /></noscript>
               <div class="feature-body">
                 <span class="feature-tag" style="--tag-c: var(--c-clay)">CAPSULE</span>
                 <h3 data-i18n="feat.3.h3">方向胶囊 · 分叉点快捷切换</h3>
@@ -284,11 +295,15 @@
 
             <article class="feature-card reveal">
               <img
-                src="assets/img/detail-converge.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='732' height='410'%3E%3C/svg%3E"
+                data-src="assets/img/detail-converge.png"
                 alt="回到主问题页面，两个分支的结论等待汇合"
+                width="732"
+                height="410"
+                decoding="async"
                 data-i18n-alt="feat.4.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/detail-converge.png" alt="回到主问题页面，两个分支的结论等待汇合" width="732" height="410" decoding="async" /></noscript>
               <div class="feature-body">
                 <span class="feature-tag" style="--tag-c: var(--c-plum)">CONVERGE</span>
                 <h3 data-i18n="feat.4.h3">回到主问题 · 汇合</h3>
@@ -300,11 +315,15 @@
 
             <article class="feature-card reveal">
               <img
-                src="assets/img/detail-pin.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='732' height='500'%3E%3C/svg%3E"
+                data-src="assets/img/detail-pin.png"
                 alt="Pin 对照栏面板，钉住的关键消息可随时对照"
+                width="732"
+                height="500"
+                decoding="async"
                 data-i18n-alt="feat.5.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/detail-pin.png" alt="Pin 对照栏面板，钉住的关键消息可随时对照" width="732" height="500" decoding="async" /></noscript>
               <div class="feature-body">
                 <span class="feature-tag" style="--tag-c: var(--c-blue)">PIN</span>
                 <h3 data-i18n="feat.5.h3">Pin 对照栏 · 边聊边对照</h3>
@@ -331,12 +350,13 @@
               <div class="vcard-frame">
                 <video
                   src="assets/video/demo-branch.mp4"
-                  poster="assets/video/demo-branch.jpg"
+                  data-poster="assets/video/demo-branch.jpg"
                   muted
                   loop
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
+                <noscript><img class="vcard-fallback" src="assets/video/demo-branch.jpg" alt="" width="780" height="1552" /></noscript>
                 <button
                   class="vcard-overlay"
                   type="button"
@@ -359,12 +379,13 @@
               <div class="vcard-frame">
                 <video
                   src="assets/video/demo-capsule.mp4"
-                  poster="assets/video/demo-capsule.jpg"
+                  data-poster="assets/video/demo-capsule.jpg"
                   muted
                   loop
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
+                <noscript><img class="vcard-fallback" src="assets/video/demo-capsule.jpg" alt="" width="780" height="1552" /></noscript>
                 <button
                   class="vcard-overlay"
                   type="button"
@@ -387,12 +408,13 @@
               <div class="vcard-frame">
                 <video
                   src="assets/video/demo-converge.mp4"
-                  poster="assets/video/demo-converge.jpg"
+                  data-poster="assets/video/demo-converge.jpg"
                   muted
                   loop
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
+                <noscript><img class="vcard-fallback" src="assets/video/demo-converge.jpg" alt="" width="780" height="1552" /></noscript>
                 <button
                   class="vcard-overlay"
                   type="button"
@@ -415,12 +437,13 @@
               <div class="vcard-frame">
                 <video
                   src="assets/video/demo-clips.mp4"
-                  poster="assets/video/demo-clips.jpg"
+                  data-poster="assets/video/demo-clips.jpg"
                   muted
                   loop
                   playsinline
-                  preload="metadata"
+                  preload="none"
                 ></video>
+                <noscript><img class="vcard-fallback" src="assets/video/demo-clips.jpg" alt="" width="780" height="1552" /></noscript>
                 <button
                   class="vcard-overlay"
                   type="button"
@@ -498,87 +521,132 @@
           >
             <figure>
               <img
-                src="assets/img/shot-topics.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-topics.png"
                 alt="主题列表页"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.1.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-topics.png" alt="主题列表页" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.1.t">主题列表</b><span data-i18n="g.1.s">知识库按主题归档</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-tree.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-tree.png"
                 alt="主题详情 chat 树"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.2.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-tree.png" alt="主题详情 chat 树" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.2.t">chat 树</b><span data-i18n="g.2.s">节点即会话，层级一目了然</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-chat.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-chat.png"
                 alt="播完的动作行与方向胶囊"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.3.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-chat.png" alt="播完的动作行与方向胶囊" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.3.t">动作行</b><span data-i18n="g.3.s">播完即现分支胶囊</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-creation.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-creation.png"
                 alt="选择创建方式表单"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.4.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-creation.png" alt="选择创建方式表单" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.4.t">创建方式</b><span data-i18n="g.4.s">三模式分支表单</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-lab.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-lab.png"
                 alt="Lab 关键词分析结果页"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.5.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-lab.png" alt="Lab 关键词分析结果页" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.5.t">关键词排行榜</b><span data-i18n="g.5.s">Lab 实验场 · 分析完成</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-converge.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-converge.png"
                 alt="汇合屏与已确认卡片"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.6.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-converge.png" alt="汇合屏与已确认卡片" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.6.t">汇合屏</b><span data-i18n="g.6.s">汇集分支结论写回主问题</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-treeview.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-treeview.png"
                 alt="整树页与多选态"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.7.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-treeview.png" alt="整树页与多选态" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.7.t">整树视图</b><span data-i18n="g.7.s">多选合并 ≤ 3 个节点</span></figcaption>
             </figure>
             <figure>
-              <img src="assets/img/shot-pin.png" alt="Pin 卡片面板" data-i18n-alt="g.8.alt" loading="lazy" />
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-pin.png"
+                alt="Pin 卡片面板"
+                width="780"
+                height="1552"
+                decoding="async"
+                data-i18n-alt="g.8.alt"
+              />
+              <noscript><img src="assets/img/shot-pin.png" alt="Pin 卡片面板" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.8.t">Pin 对照栏</b><span data-i18n="g.8.s">卡片式面板</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-clips.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-clips.png"
                 alt="碎片抽屉"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.9.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-clips.png" alt="碎片抽屉" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.9.t">碎片抽屉</b><span data-i18n="g.9.s">存入的内容在这里</span></figcaption>
             </figure>
             <figure>
               <img
-                src="assets/img/shot-search.png"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='780' height='1552'%3E%3C/svg%3E"
+                data-src="assets/img/shot-search.png"
                 alt="节点搜索命中与祖先"
+                width="780"
+                height="1552"
+                decoding="async"
                 data-i18n-alt="g.10.alt"
-                loading="lazy"
               />
+              <noscript><img src="assets/img/shot-search.png" alt="节点搜索命中与祖先" width="780" height="1552" decoding="async" /></noscript>
               <figcaption><b data-i18n="g.10.t">节点搜索</b><span data-i18n="g.10.s">命中与祖先链高亮</span></figcaption>
             </figure>
           </div>

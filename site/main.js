@@ -93,23 +93,90 @@
     });
   }
 
+  /* ---------- 延迟加载：图片 / 视频封面接近视口才取 ---------- */
+  /* 原生 loading="lazy" 的触发距离随网速放宽（慢网可达 2500px+），首屏外的大图仍会开页即抢带宽；
+     这里统一为固定 600px 预载距离。<video poster> 原生不受 lazy 管，同样走这里。 */
+  function hydrateLazy(el) {
+    var src = el.getAttribute("data-src");
+    if (src) {
+      el.src = src;
+      // 首屏外图片低优先级，不与字体 / 首屏视频争带宽
+      el.setAttribute("fetchpriority", "low");
+    }
+    var poster = el.getAttribute("data-poster");
+    if (poster) el.poster = poster;
+  }
+
+  var lazyItems = document.querySelectorAll("img[data-src], video[data-poster]");
+
+  if ("IntersectionObserver" in window) {
+    var lazyIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          lazyIO.unobserve(entry.target);
+          hydrateLazy(entry.target);
+        });
+      },
+      { rootMargin: "600px" }
+    );
+    lazyItems.forEach(function (el) {
+      lazyIO.observe(el);
+    });
+  } else {
+    lazyItems.forEach(hydrateLazy);
+  }
+
+  /* 首屏视频：等页面就绪后的空闲时段再拉取播放，不与首屏争带宽（海报图先行呈现） */
+  var heroVideo = document.querySelector("video[data-hero-src]");
+
+  function loadHeroVideo() {
+    if (!heroVideo || heroVideo.getAttribute("src")) return;
+    heroVideo.src = heroVideo.getAttribute("data-hero-src");
+    var p = heroVideo.play();
+    if (p && typeof p.catch === "function") p.catch(function () {});
+  }
+
+  if (heroVideo && !(navigator.connection && navigator.connection.saveData)) {
+    var whenIdle = window.requestIdleCallback
+      ? window.requestIdleCallback.bind(window)
+      : function (fn) {
+          return setTimeout(fn, 300);
+        };
+    whenIdle(loadHeroVideo, { timeout: 1500 });
+  }
+
   /* ---------- 演示视频灯箱：点卡片播放即放大（原生 controls 自带全屏） ---------- */
   var lightbox = document.getElementById("video-lightbox");
   var lbVideo = lightbox ? lightbox.querySelector(".video-lightbox-video") : null;
   var lbOpener = null;
+  var lbMutedByFallback = false;
 
   function openLightbox(card) {
     if (!lightbox) return;
     var video = card.querySelector("video");
     pauseCard(card); // 暂停桌面悬停的内联预览
     lbOpener = document.activeElement;
-    lbVideo.poster = video.getAttribute("poster") || "";
+    if (lbMutedByFallback) {
+      // 上次是降级静音的，这次重新按正常音量起播
+      lbVideo.muted = false;
+      lbMutedByFallback = false;
+    }
+    lbVideo.poster = video.poster || video.getAttribute("data-poster") || "";
     lbVideo.src = video.getAttribute("src");
     lightbox.hidden = false;
     document.body.classList.add("lightbox-open");
     lightbox.querySelector(".video-lightbox-close").focus();
     var p = lbVideo.play();
-    if (p && typeof p.catch === "function") p.catch(function () {});
+    if (p && typeof p.catch === "function") {
+      // 被自动播放策略拦截（无用户手势等）时降级为静音起播，保证画面出得来
+      p.catch(function () {
+        lbVideo.muted = true;
+        lbMutedByFallback = true;
+        var q = lbVideo.play();
+        if (q && typeof q.catch === "function") q.catch(function () {});
+      });
+    }
   }
 
   function closeLightbox() {

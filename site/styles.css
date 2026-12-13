@@ -839,6 +839,7 @@ a:hover {
 
 .feature-card img {
   width: 100%;
+  height: auto; /* img 带 width/height 属性会映射为固定高度，交还 auto 才按比例缩放 */
   border-bottom: 1px solid var(--line);
   background: var(--surface-muted);
   transition: transform 0.6s ease;
@@ -1047,6 +1048,26 @@ body.lightbox-open {
   overflow: hidden;
 }
 
+/* ---------------- 延迟加载 ---------------- */
+
+/* 图片/视频封面接近视口才取（见 main.js）；占位是带原始宽高的内联 SVG，锁比例防塌陷。
+   无 JS：隐藏占位图与无封面视频，改显示 <noscript> 里的真实图 */
+html:not(.js) img[data-src] {
+  display: none;
+}
+
+html:not(.js) .vcard video {
+  display: none;
+}
+
+.vcard-fallback {
+  display: block;
+  width: 100%;
+  height: auto; /* height 属性会映射为固定 1552px，必须交还 auto 才随卡片宽度等比缩放 */
+  aspect-ratio: 780 / 1552;
+  object-fit: cover;
+}
+
 /* ---------------- 截图画廊 ---------------- */
 
 .gallery-head {
@@ -1138,6 +1159,7 @@ body.lightbox-open {
 .gallery img {
   border-radius: 13px;
   width: 100%;
+  height: auto; /* 同上：按属性比例缩放，避免固定 1552px 高 */
   background: var(--surface-muted);
   transition: transform 0.5s ease;
 }
