@@ -30,10 +30,19 @@
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 非阻塞加载：字体源不可达时页面照常渲染（回退系统中文字体），不会白屏等待 -->
     <link
       href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="stylesheet" href="styles.css" />
     <script>
       /* 有 JS 才启用入场动效的隐藏态，避免脚本缺失时内容不可见 */
