@@ -2,3 +2,7 @@ node_modules/
 dist/
 *.local
 .DS_Store
+
+# 大体积演示素材（录屏/动图），不入库
+docs/_tmp/anim/
+docs/demo-cases/
