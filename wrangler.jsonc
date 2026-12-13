@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thktree-web",
+  "compatibility_date": "2026-12-13",
+  // 纯静态官网：直接服务 site/ 目录，无构建步骤、无 Worker 脚本
+  "assets": {
+    "directory": "./site"
+  }
+}
