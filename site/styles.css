@@ -897,6 +897,7 @@ a:hover {
 }
 
 .vcard {
+  margin: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 22px;
@@ -980,6 +981,70 @@ a:hover {
   font-size: 12.5px;
   color: var(--ink-3);
   margin-top: 2px;
+}
+
+/* 演示视频灯箱 */
+.video-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.video-lightbox[hidden] {
+  display: none;
+}
+
+.video-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 22, 28, 0.88);
+}
+
+.video-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  max-width: min(92vw, 520px);
+  max-height: 88vh;
+}
+
+.video-lightbox-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 86vh;
+  border-radius: 14px;
+  background: #000;
+}
+
+.video-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.video-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+body.lightbox-open {
+  overflow: hidden;
 }
 
 /* ---------------- 截图画廊 ---------------- */
@@ -1347,6 +1412,34 @@ a:hover {
   }
 }
 
+/* 手机/竖屏平板：演示视频改为左右滑动浏览（与截图画廊同款 scroll-snap） */
+@media (max-width: 768px) {
+  .video-grid {
+    display: flex;
+    gap: 14px;
+    max-width: none;
+    margin: 0 -4px;
+    padding: 4px 4px 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* 边缘渐隐：暗示可以横向滑动 */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  }
+
+  .video-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vcard {
+    /* 单卡为主 + 露出下一张一角；宽度封顶防止平板上视频过高 */
+    flex: 0 0 min(72%, 340px);
+    scroll-snap-align: start;
+  }
+}
+
 @media (max-width: 900px) {
   .hero {
     padding-top: 50px;
@@ -1470,18 +1563,9 @@ a:hover {
     flex: 1 1 auto;
   }
 
-  .video-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-
   .vcard figcaption {
     font-size: 13px;
     padding-bottom: 12px;
-  }
-
-  .vcard figcaption span {
-    display: none;
   }
 
   .section-head {

@@ -93,7 +93,47 @@
     });
   }
 
-  /* ---------- 演示视频：点击播放/暂停，桌面悬停试玩 ---------- */
+  /* ---------- 演示视频灯箱：点卡片播放即放大（原生 controls 自带全屏） ---------- */
+  var lightbox = document.getElementById("video-lightbox");
+  var lbVideo = lightbox ? lightbox.querySelector(".video-lightbox-video") : null;
+  var lbOpener = null;
+
+  function openLightbox(card) {
+    if (!lightbox) return;
+    var video = card.querySelector("video");
+    pauseCard(card); // 暂停桌面悬停的内联预览
+    lbOpener = document.activeElement;
+    lbVideo.poster = video.getAttribute("poster") || "";
+    lbVideo.src = video.getAttribute("src");
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    lightbox.querySelector(".video-lightbox-close").focus();
+    var p = lbVideo.play();
+    if (p && typeof p.catch === "function") p.catch(function () {});
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lbVideo.pause();
+    lbVideo.removeAttribute("src");
+    lbVideo.load(); // 释放网络连接
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    if (lbOpener && typeof lbOpener.focus === "function") lbOpener.focus();
+    lbOpener = null;
+  }
+
+  if (lightbox) {
+    lightbox.querySelectorAll("[data-lb-close]").forEach(function (el) {
+      el.addEventListener("click", closeLightbox);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeLightbox();
+    });
+  }
+
+  /* ---------- 演示视频卡片：点播放=放大播放；桌面悬停小窗预览 ---------- */
   var vcards = document.querySelectorAll(".vcard");
 
   function playCard(card) {
@@ -113,14 +153,14 @@
     var overlay = card.querySelector(".vcard-overlay");
     var video = card.querySelector("video");
 
-    // 遮罩只负责播放：悬停可能已在播放，点击不再切换暂停（暂停点视频本身）
+    // 播放按钮 = 放大播放：进灯箱，原生控制条管暂停/全屏
     overlay.addEventListener("click", function () {
-      if (!card.classList.contains("playing")) playCard(card);
+      openLightbox(card);
     });
 
-    // 点视频本身也可暂停
+    // 点画面本身同样进灯箱（悬停预览被遮罩挡住时点的是视频）
     video.addEventListener("click", function () {
-      if (card.classList.contains("playing")) pauseCard(card);
+      openLightbox(card);
     });
 
     if (hoverCapable) {

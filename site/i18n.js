@@ -79,7 +79,7 @@
       /* 演示 */
       "demo.kicker": "Live Demo",
       "demo.h2": "看它跑起来",
-      "demo.p": "以下均为 Web demo 实录——剧本驱动的完整交互回放，点击画面播放 / 暂停。",
+      "demo.p": "以下均为 Web demo 实录——剧本驱动的完整交互回放，点击画面放大播放，控制条可全屏。",
       "demo.1.aria": "播放：气泡分支演示",
       "demo.1.t": "气泡分支",
       "demo.1.s": "三模式创建分支",
@@ -92,6 +92,8 @@
       "demo.4.aria": "播放：碎片 Clips 演示",
       "demo.4.t": "碎片 Clips",
       "demo.4.s": "划选存入 · 抽屉取出",
+      "demo.lightbox.aria": "演示视频",
+      "demo.lightbox.close": "关闭",
 
       /* 画廊 */
       "gallery.h2": "界面一瞥",
@@ -236,7 +238,7 @@
       "demo.kicker": "Live Demo",
       "demo.h2": "See it run",
       "demo.p":
-        "Real recordings of the web demo below — full scripted interaction replays. Click a screen to play or pause.",
+        "Real recordings of the web demo below — full scripted interaction replays. Click a screen to enlarge and play; the controls can go fullscreen.",
       "demo.1.aria": "Play: bubble branch demo",
       "demo.1.t": "Bubble branch",
       "demo.1.s": "Three ways to fork",
@@ -249,6 +251,8 @@
       "demo.4.aria": "Play: clips demo",
       "demo.4.t": "Clips",
       "demo.4.s": "Select to save · Drawer to reuse",
+      "demo.lightbox.aria": "Demo video",
+      "demo.lightbox.close": "Close",
 
       /* gallery */
       "gallery.h2": "A glance at the UI",
